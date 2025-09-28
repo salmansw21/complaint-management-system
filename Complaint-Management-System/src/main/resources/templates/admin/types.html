@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>Complaint Types</title>
+<meta charset="UTF-8">
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<link th:href="@{/css/style.css}" rel="stylesheet" />
+</head>
+<body class="container mt-5">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+	<h3>Complaint Types</h3>
+	<div class="mb-3">
+		<a class="btn btn-success" th:href="@{/admin/types/new}">Add Type</a>
+	</div>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+				<th>Action</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="t : ${types}">
+				<td th:text="${t.id}"></td>
+				<td th:text="${t.name}"></td>
+				<td><a th:href="@{'/admin/types/delete/' + ${t.id}}"
+					class="btn btn-sm btn-danger">Delete</a></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

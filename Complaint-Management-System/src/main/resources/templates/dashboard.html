@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard | Complaint Management System</title>
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<link th:href="@{/css/style.css}" rel="stylesheet" />
+</head>
+<body>
+	<!-- Header -->
+	<!-- 	<div th:replace="fragments/header :: header"></div> -->
+	<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+	<!-- Main Content -->
+	<div class="container mt-4">
+		<div class="row">
+			<div class="col">
+				<div class="card shadow-sm">
+					<div class="card-body">
+						<h3 class="card-title">
+							Welcome, <span th:text="${username}"></span>!
+						</h3>
+						<p class="card-text">Use the navigation menu above to manage
+							your complaints and view updates.</p>
+						<div class="mt-4">
+							<a th:href="@{/complaints/new}" class="btn btn-primary me-2">Create
+								New Complaint</a> <a th:href="@{/complaints/my}"
+								class="btn btn-secondary">View My Complaints</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+	<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+	<!-- Footer -->
+
+</body>
+</html>

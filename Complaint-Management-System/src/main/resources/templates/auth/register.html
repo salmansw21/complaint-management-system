@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Complaint Management System</title>
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<link th:href="@{/css/style.css}" rel="stylesheet" />
+</head>
+
+<body class="container mt-5">
+	<div class="row justify-content-center">
+		<div class="col-md-5">
+			<div class="card p-4 shadow-sm">
+				<h3 class="text-center mb-3">User Registration</h3>
+				<form th:action="@{/auth/register}" th:object="${user}"
+					method="post">
+
+					<div class="mb-3">
+						<label>Full Name</label><input th:field="*{fullName}"
+							class="form-control" placeholder="Enter Full Name" required />
+
+					</div>
+					<div class="mb-3">
+						<label>User Name</label><input th:field="*{username}"
+							class="form-control" placeholder="Enter Username" minlength="4"
+							oninvalid="this.setCustomValidity('Username must be at least 4 characters long')"
+							required />
+					</div>
+
+
+					<div class="mb-3">
+						<label>Email</label> <input th:field="*{email}"
+							class="form-control" placeholder="Enter Email Address" required />
+					</div>
+					<div class="mb-3">
+						<label>Phone</label> <input th:field="*{phone}"
+							class="form-control" placeholder="Enter Phone Number" required />
+					</div>
+
+					<div class="mb-3">
+						<label>Password</label> <input type="password"
+							th:field="*{password}" class="form-control"
+							placeholder="Enter Password" required />
+					</div>
+					<button class="btn btn-primary w-100">Create Account</button>
+
+				</form>
+				<div class="mt-3 text-center">
+					<a href="/auth/login">Already Registered? Login Here</a>
+				</div>
+				<div th:if="${error}" class="alert alert-danger mt-2"
+					th:text="${error}"></div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

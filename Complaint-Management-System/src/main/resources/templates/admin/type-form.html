@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>Add New Complaint Type</title>
+<meta charset="UTF-8">
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<link th:href="@{/css/style.css}" rel="stylesheet" />
+</head>
+<body class="container mt-5">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+	<h3>Add New Type of Complaint Below</h3>
+	<form th:action="@{/admin/types}" th:object="${type}" method="post">
+		<div class="mb-3">
+			<label>Name</label><input th:field="*{name}" class="form-control"
+				required />
+		</div>
+		<button class="btn btn-primary">Create</button>
+	</form>
+</body>
+</html>

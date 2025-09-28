@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Management System</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
+</head>
+
+<body class="container mt-5">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+    <h3 class="mb-4">New Complaint</h3>
+    <form th:action="@{/complaints}" th:object="${complaint}" method="post">
+
+        <!-- Title -->
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input th:field="*{title}" class="form-control" required />
+        </div>
+
+        <!-- Type -->
+        <div class="mb-3">
+            <label class="form-label">Select Category</label>
+            <select th:field="*{type}" class="form-select" required>
+                <option value="">-- Select Complaint Type --</option>
+                <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}"></option>
+            </select>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea th:field="*{description}" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</body>
+</html>

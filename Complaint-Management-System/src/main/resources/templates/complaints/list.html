@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Complaints</title>
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<link th:href="@{/css/style.css}" rel="stylesheet" />
+</head>
+<body class="container mt-4">
+	<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+	<h3>Complaints</h3>
+
+	<div class="mb-3">
+		<a class="btn btn-success" th:href="@{/complaints/new}">New
+			Complaint</a>
+	</div>
+
+	<table class="table table-bordered">
+		<thead>
+			<tr>
+				<!-- 				<th>ID</th> -->
+				<th>Category</th>
+				<!-- 				<th>Complaint Details</th> -->
+				<th>Status</th>
+				<th>Launch Time</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="c : ${complaints}">
+				<!-- 				<td th:text="${c.id}"></td> -->
+				<td th:text="${c.type.name}"></td>
+				<!-- 				<td th:text="${c.description}"></td> -->
+				<td th:text="${c.status}"></td>
+				<td th:text="${#temporals.format(c.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+				<td><a th:href="@{/complaints/{id}(id=${c.id})}"
+					class="btn btn-sm btn-info">View</a></td>
+			</tr>
+		</tbody>
+	</table>
+
+</body>
+</html>

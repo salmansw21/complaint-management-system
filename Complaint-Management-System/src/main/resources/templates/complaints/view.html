@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Complaint Management System</title>
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<link th:href="@{/css/style.css}" rel="stylesheet" />
+
+</head>
+
+<body class="bg-light">
+	<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+			<div class="col-lg-8">
+
+				<div class="card shadow-lg border-0 rounded-4">
+					<div class="card-header bg-primary text-white rounded-top-4">
+						<h4 class="mb-0" th:text="${complaint.title}">Complaint Title</h4>
+					</div>
+					<div class="card-body p-4">
+
+						<!-- Type -->
+						<p class="mb-3">
+							<strong>Type:</strong> <span class="text-dark fw-semibold"
+								th:text="${complaint.type.name}"></span>
+						</p>
+
+						<!-- Status -->
+						<p class="mb-4">
+							<strong>Status:</strong> <span
+								class="badge rounded-pill bg-warning text-dark px-3 py-2"
+								th:text="${complaint.status}">OPEN</span>
+						</p>
+						<!-- Description -->
+						<p class="mb-3">
+							<strong>Complaint Description:</strong> <span
+								class="text-dark fw-semibold" th:text="${complaint.description}"></span>
+						</p>
+						
+						<!-- Complaint Response -->
+						<p class="mb-3">
+							<strong>Response:</strong> <span
+								class="text-dark fw-semibold" th:text="${complaint.reply}"></span>
+						</p>
+
+						<!-- Update + Delete Actions (visible only to ADMIN) -->
+						<div class="d-flex gap-2" sec:authorize="hasRole('ADMIN')">
+							<!-- Status Update Form -->
+							<form th:action="@{/complaints/{id}/status(id=${complaint.id})}"
+								method="post" class="d-flex gap-2">
+								<select name="status"
+									class="form-select w-auto rounded-3 shadow-sm" required>
+									<option value="" disabled selected>-- Select Option --</option>
+									<option value="OPEN">OPEN</option>
+									<option value="IN_PROGRESS">IN_PROGRESS</option>
+									<option value="RESOLVED">RESOLVED</option>
+									<option value="CLOSED">CLOSED</option>
+								</select>
+								<button class="btn btn-success rounded-3 shadow-sm px-4">Change</button>
+							</form>
+
+							<!-- Delete Button -->
+							<a th:href="@{/complaints/delete/{id}(id=${complaint.id})}"
+								class="btn btn-danger rounded-3 shadow-sm px-4"
+								onclick="return confirm('Are you sure you want to delete this complaint?');">
+								Delete </a>
+						</div>
+
+						<!-- Reply Section (Only for Admin) -->
+						<div class="mt-4" sec:authorize="hasRole('ADMIN')">
+							<form th:action="@{/complaints/{id}/reply(id=${complaint.id})}"
+								method="post">
+								<div class="mb-3">
+									<label for="reply" class="form-label">Reply to
+										Complaint:</label>
+									<textarea id="reply" name="reply"
+										class="form-control rounded-3 shadow-sm" rows="3" required></textarea>
+								</div>
+								<button type="submit"
+									class="btn btn-primary rounded-3 shadow-sm px-4">Send
+									Reply</button>
+							</form>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</body>
+</html>
